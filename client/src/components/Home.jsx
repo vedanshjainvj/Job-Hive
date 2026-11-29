@@ -20,12 +20,14 @@ const Home = () => {
   }, [user, navigate]);
 
   return (
-    <div className="mx-8 md:mx-20">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <HeroSection />
-      <CategoryCarousel />
-      <LatestJobs />
-      <Footer />
+      <main className="mx-auto max-w-7xl px-4 sm:px-8">
+        <HeroSection />
+        <CategoryCarousel />
+        <LatestJobs />
+        <Footer />
+      </main>
     </div>
   );
 };
