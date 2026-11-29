@@ -3,152 +3,101 @@ import {
   FaFacebookF,
   FaTwitter,
   FaInstagram,
-  FaPinterest,
-  FaDribbble,
-  FaGoogle,
   FaLinkedinIn,
+  FaDribbble,
 } from "react-icons/fa";
 import { HiArrowRight } from "react-icons/hi";
 
+const socials = [
+  { Icon: FaLinkedinIn, label: "LinkedIn" },
+  { Icon: FaTwitter, label: "Twitter" },
+  { Icon: FaFacebookF, label: "Facebook" },
+  { Icon: FaInstagram, label: "Instagram" },
+  { Icon: FaDribbble, label: "Dribbble" },
+];
+
+const aboutLinks = ["Product", "Terms & Policies", "FAQ's", "Job Packages", "CV Packages"];
+
 const Footer = () => {
-
   const currentYear = new Date().getFullYear(); // Dynamic Year
+
   return (
-    <footer className="bg-white text-gray-800">
-      {/* Line Above Footer */}
-      <hr className="border-t-2 border-gray-300" />
+    <footer className="mt-20 text-gray-800">
+      <div className="rounded-3xl border border-brand-soft bg-brand-soft/40">
+        <div className="container mx-auto px-6 py-12">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Company Info */}
+            <div>
+              <h2 className="font-display text-2xl font-bold">
+                Job<span className="text-highlight">Hive</span>
+              </h2>
+              <p className="mt-4 text-sm text-gray-600">
+                Collin Street West, Victor 8007, Australia.
+              </p>
+              <p className="mt-2 text-sm text-gray-600">+1 246-345-0695</p>
+              <p className="mt-1 text-sm text-gray-600">info@jobhive.com</p>
+            </div>
 
-      <div className="container mx-auto px-6 py-10">
-        {/* Grid Structure */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {/* Company Info */}
-          <div>
-            <h2 className="text-3xl font-bold font-poppins">
-              Job
-              <span className="text-red-500 decoration-black decoration-2">
-                Hive
-              </span>
-            </h2>
-            <p className="mt-4 text-gray-600">
-              Collin Street West, Victor 8007, Australia.
-            </p>
-            <p className="mt-2 text-gray-600">+1 246-345-0695</p>
-            <p className="mt-2 text-gray-600">info@jobhunt.com</p>
+            {/* About Us */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-brand">About Us</h3>
+              <ul className="mt-4 space-y-2 text-sm">
+                {aboutLinks.map((item) => (
+                  <li
+                    key={item}
+                    className="cursor-pointer text-gray-600 transition-colors duration-200 hover:text-brand"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          </div>
+            {/* Social Media */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-brand">Follow Us</h3>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {socials.map(({ Icon, label }) => (
+                  <a
+                    key={label}
+                    href="#"
+                    aria-label={label}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition-colors duration-200 hover:bg-brand hover:text-white"
+                  >
+                    <Icon size={16} />
+                  </a>
+                ))}
+              </div>
+            </div>
 
-          {/* About Us */}
-          <div>
-            <h3 className="text-lg font-semibold text-purple-700">About Us</h3>
-            <ul className="mt-4 space-y-2">
-              {[
-                "Product",
-                "Terms & Policies",
-                "FAQ's",
-                "Job Packages",
-                "CV Packages",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="hover:text-red-500 transition-colors duration-300 cursor-pointer"
+            {/* Newsletter / Help */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-brand">Still Need Help?</h3>
+              <p className="mt-4 text-sm text-gray-600">
+                Let us know about your issue, and a professional will reach out.
+              </p>
+              <div className="mt-4 flex items-center rounded-full bg-white shadow-sm focus-within:ring-2 focus-within:ring-brand/40">
+                <input
+                  type="email"
+                  placeholder="Enter valid email address"
+                  className="flex-1 rounded-l-full bg-transparent px-4 py-3 text-sm text-gray-700 outline-none"
+                />
+                <button
+                  aria-label="Subscribe"
+                  className="rounded-r-full bg-brand px-5 py-3 text-white transition-colors duration-200 hover:bg-brand-dark"
                 >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Social Media Icons */}
-          <div>
-            <h3 className="text-lg font-semibold text-purple-700">
-              Follow Us
-            </h3>
-            <div className="mt-4 flex flex-wrap md:flex-col justify-center gap-4">
-              <FaFacebookF
-                size={24}
-                className="text-gray-600 hover:text-red-500 transition-colors duration-300"
-              />
-              <FaTwitter
-                size={24}
-                className="text-gray-600 hover:text-red-500 transition-colors duration-300"
-              />
-              <FaInstagram
-                size={24}
-                className="text-gray-600 hover:text-red-500 transition-colors duration-300"
-              />
-              <FaPinterest
-                size={24}
-                className="text-gray-600 hover:text-red-500 transition-colors duration-300"
-              />
-              <FaDribbble
-                size={24}
-                className="text-gray-600 hover:text-red-500 transition-colors duration-300"
-              />
-              <FaGoogle
-                size={24}
-                className="text-gray-600 hover:text-red-500 transition-colors duration-300"
-              />
-              <FaLinkedinIn
-                size={24}
-                className="text-gray-600 hover:text-red-500 transition-colors duration-300"
-              />
+                  <HiArrowRight size={18} />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Help Section */}
-          <div>
-            <h3 className="text-lg font-semibold text-purple-700">
-              Still Need Help?
-            </h3>
-            <p className="mt-4 text-gray-600">
-              Let us know about your issue, and a professional will reach out.
+          {/* Bottom bar */}
+          <div className="mt-10 border-t border-brand-soft pt-6 text-center">
+            <p className="text-sm text-gray-600">
+              &copy; {currentYear} Job Hive. All rights reserved.
             </p>
-            <div className="mt-4 flex items-center rounded-full shadow-lg hover:shadow-xl focus-within:ring-2 focus-within:ring-purple-500 transition-all duration-300">
-              <input
-                type="email"
-                placeholder="Enter Valid Email Address"
-                className="flex-1 px-4 py-3 rounded-l-full outline-none text-gray-700"
-              />
-              <button className="bg-red-500 hover:bg-purple-700 transition-all duration-300 px-6 py-3 text-white rounded-r-full">
-                <HiArrowRight size={20} />
-              </button>
-
-            </div>
           </div>
-
-          {/* Help Section */}
-          <div>
-            <h3 className="text-lg font-semibold text-purple-700">
-              Still Need Help?
-            </h3>
-            <p className="mt-4 text-gray-600">
-              Let us know about your issue, and a professional will reach out.
-            </p>
-            <div className="mt-4 flex items-center rounded-full shadow-lg hover:shadow-xl focus-within:ring-2 focus-within:ring-purple-500 transition-all duration-300">
-              <input
-                type="email"
-                placeholder="Enter Valid Email Address"
-                className="flex-1 px-4 py-3 rounded-l-full outline-none text-gray-700"
-              />
-              <button className="bg-red-500 hover:bg-purple-700 transition-all duration-300 px-6 py-3 text-white rounded-r-full">
-                <HiArrowRight size={20} />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Section */}
-        <div className="border-t border-gray-300 pt-6 mt-6 text-center">
-          <p className="text-gray-600 text-sm">
-            &copy; {currentYear} Job Hive. All rights reserved.
-          </p>
-        </div>
-
-        {/* Bottom Section */}
-        <div className="border-t border-gray-300 pt-6 mt-6 text-center">
-          <p className="text-gray-600 text-sm">
-            © 2024 Job Hunt. All rights reserved.
-          </p>
         </div>
       </div>
     </footer>

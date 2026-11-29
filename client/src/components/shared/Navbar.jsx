@@ -46,68 +46,60 @@ const Navbar = () => {
             setProfileShow(false);
         }
     }
+
+    const navLinks = user && user.role === 'recruiter'
+        ? [
+            { to: '/admin/companies', label: 'Companies' },
+            { to: '/admin/jobs', label: 'Jobs' },
+        ]
+        : [
+            { to: '/', label: 'Home' },
+            { to: '/jobs', label: 'Jobs' },
+            { to: '/roadmaps', label: 'Roadmaps' },
+            { to: '/browse', label: 'Browse' },
+            { to: '/saved-jobs', label: 'Saved Jobs' },
+        ];
+
     return (
-        <div className='bg-white'>
-            <div className='flex items-center justify-between mx-auto max-w-7xl h-16 gap-4'>
-                <div>
-                    <h1 className='text-2xl font-bold'>Job<span className='text-[#F83002]'>Hive</span></h1>
-                </div>
-                <div className='flex items-center gap-1 sm:gap-4'>
-                    <ul className='hidden md:flex font-medium items-center gap-5'>
-                        {
-                            user && user.role === 'recruiter' ? (
-                                <>
-                                    <li><Link to="/admin/companies">Companies</Link></li>
-                                    <li><Link to="/admin/jobs">Jobs</Link></li>
-                                </>
-                            ) : (
-                                <>
-                                    <li><Link to="/">Home</Link></li>
-                                    <li><Link to="/jobs">Jobs</Link></li>
-                                    <li><Link to="/roadmaps">roadmaps</Link></li>
-                                    <li><Link to="/browse">Browse</Link></li>
-                                    <li><Link to="/saved-jobs">Saved Jobs</Link></li>
-                                </>
-                            )
-                        }
-
-
+        <div className='sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-border'>
+            <div className='flex items-center justify-between mx-auto max-w-7xl h-16 gap-4 px-1'>
+                <Link to="/">
+                    <h1 className='font-display text-2xl font-bold'>Job<span className='text-highlight'>Hive</span></h1>
+                </Link>
+                <div className='flex items-center gap-2 sm:gap-6'>
+                    <ul className='hidden md:flex font-medium items-center gap-6 text-sm'>
+                        {navLinks.map((link) => (
+                            <li key={link.to}>
+                                <Link to={link.to} className='text-foreground/80 transition-colors hover:text-brand'>{link.label}</Link>
+                            </li>
+                        ))}
                     </ul>
-                    {/* mobile */}
+
+                    {/* mobile toggle */}
                     {menuOpened
-                        ? <MdClose color='#000' onClick={() => toggleMenu(false)} className='visible md:invisible h-6 w-6 sm:h-8 sm:w-8' />
-                        : <MdMenu color='#000' onClick={() => toggleMenu(true)} className='visible md:invisible h-6 w-6 sm:h-8 sm:w-8' />
+                        ? <MdClose onClick={() => toggleMenu(false)} className='visible md:hidden h-7 w-7 cursor-pointer text-foreground' />
+                        : <MdMenu onClick={() => toggleMenu(true)} className='visible md:hidden h-7 w-7 cursor-pointer text-foreground' />
                     }
                     {menuOpened && (
-                        <ul className='flex flex-col items-start fixed top-16 right-8 p-12 bg-white font-medium shadow-md w-64 transition-all duration-300 rounded-3xl gap-5'>
-                            {
-                                user && user.role === 'recruiter' ? (
-                                    <>
-                                        <li><Link to="/admin/companies">Companies</Link></li>
-                                        <li><Link to="/admin/jobs">Jobs</Link></li>
-                                    </>
-                                ) : (
-                                    <>
-                                        <li><Link to="/">Home</Link></li>
-                                        <li><Link to="/jobs">Jobs</Link></li>
-                                        <li><Link to="/browse">Browse</Link></li>
-                                        <li><Link to="/saved-jobs">Saved Jobs</Link></li>
-                                    </>
-                                )
-                            }
+                        <ul className='flex flex-col items-start fixed top-16 right-4 p-6 bg-white font-medium shadow-xl w-60 transition-all duration-300 rounded-2xl gap-4 border border-border z-50'>
+                            {navLinks.map((link) => (
+                                <li key={link.to}>
+                                    <Link to={link.to} onClick={() => setMenuOpened(false)} className='text-foreground/80 transition-colors hover:text-brand'>{link.label}</Link>
+                                </li>
+                            ))}
                         </ul>
                     )}
 
                     {
                         !user ? (
                             <div className='flex items-center gap-2'>
-                                <Link to="/login"><Button variant="outline" className="h-8 w-16 sm:h-10 sm:w-20">Login</Button></Link>
-                                <Link to="/signup"><Button className="bg-[#6A38C2] hover:bg-[#5b30a6] h-8 w-16 sm:h-10 sm:w-20">Signup</Button></Link>
+                                <Link to="/login"><Button variant="outline" className="h-9 px-4">Login</Button></Link>
+                                <Link to="/signup"><Button className="h-9 px-4 bg-brand hover:bg-brand-dark">Signup</Button></Link>
                             </div>
                         ) : (
                             <Popover onOpenChange={handlePopOverChange}>
                                 <PopoverTrigger asChild>
-                                    <Avatar className="cursor-pointer">
+                                    <Avatar className="cursor-pointer ring-2 ring-brand-soft">
                                         {
                                           isLoading ? <Skeleton className="w-10 h-10 rounded-full bg-gray-400" /> : <AvatarImage src={user?.profile?.profilePhoto} alt="@shadcn" />
                                         }
@@ -145,7 +137,7 @@ const Navbar = () => {
                                             <LogOut className="w-5 h-5" />
                                             <span>Logout</span>
                                         </button>
-                                    </div>  
+                                    </div>
                                 </PopoverContent>
 
                             </Popover>
